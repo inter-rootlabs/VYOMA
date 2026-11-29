@@ -21,10 +21,10 @@ const properties = {
         agent: {
             name: 'Arjun Kapoor',
             role: 'Senior Property Consultant',
-            phone: '+91 98765 43210',
+            phone: '+91 63623 51909',
             email: 'arjun@vyoma.com',
             photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400',
-            whatsapp: '919876543210'
+            whatsapp: '916362351909'
         }
     },
     '2': {
@@ -45,10 +45,10 @@ const properties = {
         agent: {
             name: 'Priya Sharma',
             role: 'Real Estate Advisor',
-            phone: '+91 87654 32109',
+            phone: '+91 63623 51909',
             email: 'priya@vyoma.com',
             photo: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400',
-            whatsapp: '918765432109'
+            whatsapp: '916362351909'
         }
     },
     '3': {
@@ -68,10 +68,10 @@ const properties = {
         agent: {
             name: 'Rahul Verma',
             role: 'Property Consultant',
-            phone: '+91 76543 21098',
+            phone: '+91 63623 51909',
             email: 'rahul@vyoma.com',
             photo: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400',
-            whatsapp: '917654321098'
+            whatsapp: '916362351909'
         }
     }
 };

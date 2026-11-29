@@ -11,58 +11,109 @@ const cursor = document.querySelector('.cursor');
 const cursorDot = document.querySelector('.cursor-dot');
 const scrollTopBtn = document.querySelector('.scroll-top');
 
-// ========== Navbar Scroll Effect ==========
+// ========== Navbar: glass on scroll, hide on scroll-down, progress line ==========
+let lastScrollY = window.scrollY;
+
 function handleNavbarScroll() {
-    if (window.scrollY > 50) {
-        navbar.classList.add('scrolled');
-    } else {
-        navbar.classList.remove('scrolled');
+    if (!navbar) return;
+    const y = window.scrollY;
+    navbar.classList.toggle('scrolled', y > 40);
+
+    // Hide when scrolling down past the hero, reveal when scrolling up
+    const menuOpen = mobileMenu && mobileMenu.classList.contains('active');
+    if (!menuOpen && y > 400 && y > lastScrollY + 4) {
+        navbar.classList.add('nav-hidden');
+    } else if (y < lastScrollY - 4 || y <= 400) {
+        navbar.classList.remove('nav-hidden');
     }
+    lastScrollY = y;
+
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    navbar.style.setProperty('--scroll-progress', max > 0 ? (y / max).toFixed(4) : 0);
 }
 
-window.addEventListener('scroll', handleNavbarScroll);
+window.addEventListener('scroll', handleNavbarScroll, { passive: true });
+
+// Stop the entrance animation once it has played so hover/hide effects work
+if (navbar) {
+    setTimeout(() => navbar.classList.add('nav-ready'), 1800);
+}
+
+// ========== Sliding hover pill behind nav links ==========
+(function initNavIndicator() {
+    const list = document.querySelector('.nav-links');
+    const pill = list && list.querySelector('.nav-indicator');
+    if (!pill) return;
+    list.querySelectorAll('a').forEach(link => {
+        link.addEventListener('mouseenter', () => {
+            const lr = link.getBoundingClientRect();
+            const ur = list.getBoundingClientRect();
+            pill.style.width = lr.width + 'px';
+            pill.style.transform = `translateX(${lr.left - ur.left - list.clientLeft}px)`;
+            list.classList.add('has-hover');
+        });
+    });
+    list.addEventListener('mouseleave', () => list.classList.remove('has-hover'));
+})();
 
 // ========== Mobile Menu ==========
+function setMobileMenu(open) {
+    mobileMenuToggle.classList.toggle('active', open);
+    mobileMenu.classList.toggle('active', open);
+    mobileMenuToggle.setAttribute('aria-expanded', open);
+    mobileMenuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) navbar.classList.remove('nav-hidden');
+}
+
 function toggleMobileMenu() {
-    mobileMenuToggle.classList.toggle('active');
-    mobileMenu.classList.toggle('active');
-    document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+    setMobileMenu(!mobileMenu.classList.contains('active'));
 }
 
-if (mobileMenuToggle) {
+if (mobileMenuToggle && mobileMenu) {
     mobileMenuToggle.addEventListener('click', toggleMobileMenu);
-}
-
-// Close mobile menu when clicking a link
-document.querySelectorAll('.mobile-nav-links a').forEach(link => {
-    link.addEventListener('click', () => {
-        mobileMenuToggle.classList.remove('active');
-        mobileMenu.classList.remove('active');
-        document.body.style.overflow = '';
+    document.querySelectorAll('.mobile-nav-links a, .mobile-menu-footer a').forEach(link => {
+        link.addEventListener('click', () => setMobileMenu(false));
     });
-});
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && mobileMenu.classList.contains('active')) setMobileMenu(false);
+    });
+}
 
 // ========== Custom Cursor ==========
+let cursorStarted = false;
 function initCustomCursor() {
-    if (!cursor || !cursorDot) return;
+    if (!cursor || !cursorDot || cursorStarted) return;
+    cursorStarted = true;
 
     // Only show on devices with fine pointer (mouse)
     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
         cursor.style.display = 'block';
         cursorDot.style.display = 'block';
 
+        let mx = 0, my = 0, cx = 0, cy = 0;
         document.addEventListener('mousemove', (e) => {
-            cursor.style.left = e.clientX - 10 + 'px';
-            cursor.style.top = e.clientY - 10 + 'px';
-            cursorDot.style.left = e.clientX - 2 + 'px';
-            cursorDot.style.top = e.clientY - 2 + 'px';
+            mx = e.clientX;
+            my = e.clientY;
+            cursorDot.style.left = mx - 2 + 'px';
+            cursorDot.style.top = my - 2 + 'px';
         });
+        (function follow() {
+            cx += (mx - cx) * 0.18;
+            cy += (my - cy) * 0.18;
+            cursor.style.left = cx - 10 + 'px';
+            cursor.style.top = cy - 10 + 'px';
+            requestAnimationFrame(follow);
+        })();
 
         // Add hover effect to interactive elements
-        const interactiveElements = document.querySelectorAll('a, button, input, select, textarea, .property-card, .video-card, .article-card');
-        interactiveElements.forEach(el => {
-            el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
-            el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+        // Delegated so dynamically rendered cards get the effect too
+        const hoverSel = 'a, button, input, select, textarea, .property-card, .video-card, .article-card';
+        document.addEventListener('mouseover', e => {
+            if (e.target.closest(hoverSel)) cursor.classList.add('hover');
+        });
+        document.addEventListener('mouseout', e => {
+            if (e.target.closest(hoverSel) && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest(hoverSel))) cursor.classList.remove('hover');
         });
     }
 }
@@ -150,42 +201,7 @@ if (scrollTopBtn) {
     });
 }
 
-// ========== Intersection Observer for Animations ==========
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-};
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-        }
-    });
-}, observerOptions);
-
-// Observe elements for animation
-document.querySelectorAll('.property-card, .why-card, .video-card, .article-card, .agent-card').forEach(el => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(30px)';
-    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-    observer.observe(el);
-});
-
-// Add visible class styles dynamically
-const style = document.createElement('style');
-style.textContent = `
-    .property-card.visible,
-    .why-card.visible,
-    .video-card.visible,
-    .article-card.visible,
-    .agent-card.visible {
-        opacity: 1 !important;
-        transform: translateY(0) !important;
-    }
-`;
-document.head.appendChild(style);
+// Scroll-reveal animations live in js/animations.js
 
 // ========== Favorite Button Toggle ==========
 document.querySelectorAll('.property-favorite').forEach(btn => {
@@ -236,23 +252,3 @@ document.addEventListener('DOMContentLoaded', () => {
     handleNavbarScroll();
     initCustomCursor();
 });
-
-// ========== Performance: Debounce Scroll Events ==========
-function debounce(func, wait) {
-    let timeout;
-    return function executedFunction(...args) {
-        const later = () => {
-            clearTimeout(timeout);
-            func(...args);
-        };
-        clearTimeout(timeout);
-        timeout = setTimeout(later, wait);
-    };
-}
-
-const debouncedScrollHandler = debounce(() => {
-    handleNavbarScroll();
-    handleScrollTop();
-}, 10);
-
-window.addEventListener('scroll', debouncedScrollHandler);
