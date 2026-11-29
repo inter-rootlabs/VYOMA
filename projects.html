@@ -5,62 +5,79 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Explore VYOMA's signature development projects. Luxury residential towers and estates across Mumbai.">
     <title>Projects | VYOMA - Spaces Beyond Limits</title>
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#0A0A0A">
     <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/animations.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="is-loading">
     <!-- Custom Cursor -->
     <div class="cursor"></div>
     <div class="cursor-dot"></div>
 
     <!-- Navigation -->
-    <nav class="navbar" id="navbar">
+    <nav class="navbar" id="navbar" aria-label="Main">
         <div class="container">
-            <a href="index.html" class="logo">
-                <svg class="logo-icon" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M10 40L15 25L20 30L25 15L30 25L35 20L40 40H10Z" stroke="currentColor" stroke-width="2" fill="none"/>
-                    <line x1="5" y1="40" x2="45" y2="40" stroke="currentColor" stroke-width="2"/>
-                </svg>
-                <span class="logo-text">VYOMA</span>
+            <a href="index.html" class="logo" aria-label="VYOMA home">
+                <svg class="logo-mark" viewBox="380 20 600 400" aria-hidden="true"><defs><linearGradient id="vyNavGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EBCB8F"/><stop offset=".5" stop-color="#CFA052"/><stop offset="1" stop-color="#9E7434"/>
+    </linearGradient></defs><g fill="url(#vyNavGrad)">
+    <polygon class="vy-h vy-h-l" points="385,405.5 473,380 520,380 598,408 385,408"/>
+    <polygon class="vy-h vy-h-r" points="772,408 808,380 855,380 975,405.5 975,408"/>
+    <polygon class="vy-b vy-b1" points="473,262 580,187 580,405 568,402 568,212 520,242 520,380 473,380"/>
+    <polygon class="vy-b vy-b2" points="615,120 668,98 668,72 713,32 713,408 668,408 668,112 628,130 628,408 615,408"/>
+    <polygon class="vy-b vy-b3" points="745,135 855,215 855,380 808,380 808,232 758,198 758,408 745,408"/>
+  </g></svg>
+                <span class="logo-text" aria-hidden="true">VYOM<span class="lambda">&#923;</span></span>
             </a>
+
             <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="properties.html">Properties</a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="studio.html">Studio</a></li>
-                <li><a href="contact.html">Contact</a></li>
+                <li><a href="index.html" data-text="Home"><span>Home</span></a></li>
+                <li><a href="properties.html" data-text="Properties"><span>Properties</span></a></li>
+                <li><a href="projects.html" class="active" aria-current="page" data-text="Projects"><span>Projects</span></a></li>
+                <li><a href="about.html" data-text="About"><span>About</span></a></li>
+                <li><a href="studio.html" data-text="Studio"><span>Studio</span></a></li>
+                <li><a href="contact.html" data-text="Contact"><span>Contact</span></a></li>
+                <li class="nav-indicator" aria-hidden="true"></li>
             </ul>
+
             <div class="nav-actions">
-                <a href="tel:+919876543210" class="phone-link">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-                    </svg>
-                    <span>+91 98765 43210</span>
+                <a href="tel:+916362351909" class="nav-call" aria-label="Call +91 63623 51909">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    <span class="nav-call-number">+91 63623 51909</span>
                 </a>
-                <a href="contact.html" class="btn-primary">Book Private Viewing</a>
+                <a href="contact.html" class="nav-cta"><span>Enquire</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             </div>
-            <button class="mobile-menu-toggle" id="mobileMenuToggle">
-                <span></span>
+
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
                 <span></span>
                 <span></span>
             </button>
         </div>
+        <div class="nav-progress" aria-hidden="true"></div>
     </nav>
 
     <!-- Mobile Menu -->
     <div class="mobile-menu" id="mobileMenu">
         <ul class="mobile-nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="properties.html">Properties</a></li>
-            <li><a href="projects.html">Projects</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="studio.html">Studio</a></li>
-            <li><a href="contact.html">Contact</a></li>
+            <li><a href="index.html"><span class="mobile-nav-num">01</span>Home</a></li>
+            <li><a href="properties.html"><span class="mobile-nav-num">02</span>Properties</a></li>
+            <li><a href="projects.html" class="active"><span class="mobile-nav-num">03</span>Projects</a></li>
+            <li><a href="about.html"><span class="mobile-nav-num">04</span>About</a></li>
+            <li><a href="studio.html"><span class="mobile-nav-num">05</span>Studio</a></li>
+            <li><a href="contact.html"><span class="mobile-nav-num">06</span>Contact</a></li>
         </ul>
-        <a href="contact.html" class="btn-primary mobile-cta">Book Private Viewing</a>
+        <div class="mobile-menu-footer">
+            <a href="tel:+916362351909" class="mobile-call"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> +91 63623 51909</a>
+            <a href="contact.html" class="btn-primary mobile-cta">Book Private Viewing</a>
+        </div>
     </div>
 
     <!-- Page Header -->
@@ -175,7 +192,10 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-brand">
-                    <h3 class="footer-logo">VYOMA</h3>
+                    <a href="index.html" class="footer-logo" aria-label="VYOMA home">
+                        <img src="assets/logo-mark.svg" alt="" width="180" height="54">
+                        <span>VYOM<span class="lambda">&#923;</span></span>
+                    </a>
                     <p class="footer-tagline">Spaces Beyond Limits</p>
                     <p class="footer-description">Crafting exceptional living experiences since 1999.</p>
                 </div>
@@ -192,7 +212,7 @@
                 <div class="footer-contact">
                     <h4>Contact</h4>
                     <ul>
-                        <li>+91 98765 43210</li>
+                        <li>+91 63623 51909</li>
                         <li>info@vyoma.com</li>
                         <li>Bandra West, Mumbai</li>
                     </ul>
@@ -218,17 +238,18 @@
     </footer>
 
     <!-- Floating Buttons -->
-    <a href="https://wa.me/919876543210" class="floating-whatsapp" target="_blank" rel="noopener noreferrer">
+    <a href="https://wa.me/916362351909" class="floating-whatsapp" target="_blank" rel="noopener noreferrer">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
             <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
         </svg>
     </a>
-    <a href="tel:+919876543210" class="floating-call">
+    <a href="tel:+916362351909" class="floating-call">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
         </svg>
     </a>
 
     <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
 </body>
 </html>
